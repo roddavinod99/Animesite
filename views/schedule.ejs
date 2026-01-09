@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airing Schedule - AnimeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <nav class="p-6 bg-gray-800 flex justify-between items-center">
+        <a href="/" class="text-2xl font-bold text-blue-400">AnimeHub</a>
+        <div class="space-x-4">
+            <a href="/" class="hover:text-blue-400">Home</a>
+            <a href="/schedule" class="text-blue-400 border-b-2 border-blue-400">Schedule</a>
+        </div>
+        <form action="/search" method="GET" class="flex items-center bg-gray-700 rounded-lg px-3 py-1">
+    <input 
+        type="text" 
+        name="q" 
+        placeholder="Search anime..." 
+        class="bg-transparent border-none text-white focus:outline-none text-sm w-32 md:w-64"
+        required>
+    <button type="submit" class="text-gray-400 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+    </button>
+</form>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        <h1 class="text-3xl font-bold mb-8">Weekly Airing Schedule</h1>
+
+        <% 
+            const days = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays", "Other"];
+            days.forEach(day => { 
+                if (schedule[day]) { 
+        %>
+            <section class="mb-12">
+                <h2 class="text-xl font-bold mb-4 text-blue-300 border-l-4 border-blue-500 pl-3">
+                    <%= day %>
+                </h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <% schedule[day].forEach(anime => { %>
+                        <a href="/anime/<%= anime.mal_id %>" class="bg-gray-800 rounded-lg overflow-hidden hover:ring-2 hover:ring-blue-500 transition shadow-md">
+                            <img src="<%= anime.images.jpg.image_url %>" class="w-full h-48 object-cover" alt="Anime">
+                            <div class="p-2">
+                                <h3 class="text-sm font-semibold truncate"><%= anime.title %></h3>
+                                <p class="text-xs text-gray-400 mt-1">
+                                    <%= anime.broadcast.time %> (JST)
+                                </p>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            </section>
+        <% } }); %>
+    </main>
+</body>
+</html>
